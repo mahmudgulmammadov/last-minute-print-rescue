@@ -38,7 +38,7 @@ int main() {
     double waiting_time = jobs_ahead * setup_time;
     double total_time = printing_time + waiting_time;
 
-    printf("\nEstimated waiting time: %.2f minutes\n", total_time);
+    printf("\nEstimated total time: %.2f minutes\n", total_time);
 
     if (total_time + 2 <= minutes_until_class) {
         printf("STATUS: SAFE - You have enough time!\n");
