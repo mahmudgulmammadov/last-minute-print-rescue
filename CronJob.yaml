@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: print-rescue-cron
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: print-rescue
+              image: print-rescue
+              imagePullPolicy: Never
+              command: ["/bin/sh", "-c"]
+              args:
+                - "printf '20\n10\n1\n10\n' | ./print_rescue"
+          restartPolicy: Never

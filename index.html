@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last-Minute Print Rescue</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 15px 40px #0005;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            color: #e2e8f0;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #0f172a;
+            text-align: center;
+        }
+
+        #result h2 {
+            margin-top: 0;
+        }
+
+        .error {
+            color: #f87171;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Print Rescue</h1>
+
+        <p class="subtitle">
+            Will you finish printing before class?
+        </p>
+
+        <form id="printForm">
+            <label for="pages">Pages to print</label>
+            <input id="pages" type="number" min="0" step="any" required>
+
+            <label for="speed">Printer speed (pages per minute)</label>
+            <input id="speed" type="number" min="0.01" step="any" required>
+
+            <label for="jobs">Jobs ahead of you</label>
+            <input id="jobs" type="number" min="0" step="any" required>
+
+            <label for="minutes">Minutes until class</label>
+            <input id="minutes" type="number" min="0" step="any" required>
+
+            <button type="submit">Check My Time</button>
+        </form>
+
+        <section id="result" aria-live="polite">
+            <h2 id="status"></h2>
+            <p id="details"></p>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("printForm");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const data = {
+                pages: Number(document.getElementById("pages").value),
+                printer_speed: Number(document.getElementById("speed").value),
+                jobs_ahead: Number(document.getElementById("jobs").value),
+                minutes_until_class: Number(document.getElementById("minutes").value)
+            };
+
+            try {
+                const response = await fetch("/calculate", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const answer = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(answer.error || "Calculation failed");
+                }
+
+                document.getElementById("status").textContent =
+                    answer.status;
+
+                document.getElementById("details").textContent =
+                    "Estimated total time: " +
+                    answer.total_time.toFixed(2) + " minutes";
+
+                result.style.display = "block";
+                document.getElementById("status").className = "";
+
+            } catch (error) {
+                result.style.display = "block";
+                document.getElementById("status").textContent = "Error";
+                document.getElementById("status").className = "error";
+                document.getElementById("details").textContent =
+                    error.message;
+            }
+        });
+    </script>
+</body>
+</html>

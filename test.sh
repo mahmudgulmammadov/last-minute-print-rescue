@@ -13,7 +13,7 @@ echo "PASS: Compilation successful"
 # Test 1: Normal calculation
 output=$(printf "20\n10\n1\n10\n" | ./print_rescue)
 
-if echo "$output" | grep -q "Estimated waiting time: 3.00 minutes"; then
+if echo "$output" | grep -q "Estimated total time: 3.00 minutes"; then
     echo "PASS: Normal calculation"
 else
     echo "FAIL: Normal calculation"
