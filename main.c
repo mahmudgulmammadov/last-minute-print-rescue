@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 
 int main() {
     double pages;
@@ -11,25 +12,25 @@ int main() {
     printf("=== LAST-MINUTE PRINT RESCUE ===\n");
 
     printf("Your pages to print: ");
-    if (scanf("%lf", &pages) != 1 || pages < 0) {
+    if (scanf("%lf", &pages) != 1 || !isfinite(pages) || pages < 0) {
         printf("Invalid input!\n");
         return 1;
     }
 
     printf("Printer speed (pages per minute): ");
-    if (scanf("%lf", &printer_speed) != 1 || printer_speed <= 0) {
+   if (scanf("%lf", &printer_speed) != 1 || !isfinite(printer_speed) || printer_speed <= 0) {
         printf("Invalid printer speed!\n");
         return 1;
     }
 
     printf("Jobs ahead: ");
-    if (scanf("%lf", &jobs_ahead) != 1 || jobs_ahead < 0) {
+    if (scanf("%lf", &jobs_ahead) != 1 || !isfinite(jobs_ahead) || jobs_ahead < 0) {
         printf("Invalid input!\n");
         return 1;
     }
 
     printf("Minutes until class: ");
-    if (scanf("%lf", &minutes_until_class) != 1 || minutes_until_class < 0) {
+    if (scanf("%lf", &minutes_until_class) != 1 || !isfinite(minutes_until_class) || minutes_until_class < 0) {
         printf("Invalid time!\n");
         return 1;
     }
